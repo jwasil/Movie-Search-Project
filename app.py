@@ -44,7 +44,7 @@ def fetch_movies():
 
     headers = {
         "accept": "application/json",
-        "Authorization": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIyZTg4NjkzYjMyMzk0OGI0NGM5MjJlNzRlZDUxN2UzMyIsIm5iZiI6MTc5MDM2NTU3NC42MjksInN1YiI6IjZhYjZjZjg2OTc5NTk5YWRkNzY1OTc1NCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.keQv_IU4b6dhJDrO-JKKnMGK3k2rntWTpn-m_PGay9E"
+        "Authorization": "Bearer api key goes here"
     }
     response = requests.get(url, headers=headers)
 
