@@ -44,7 +44,7 @@ def fetch_movies():
 
     headers = {
         "accept": "application/json",
-        "Authorization": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIyZTg4NjkzYjMyMzk0OGI0NGM5MjJlNzRlZDUxN2UzMyIsIm5iZiI6MTc5MDM2NTU3NC42MjksInN1YiI6IjZhYjZjZjg2OTc5NTk5YWRkNzY1OTc1NCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.keQv_IU4b6dhJDrO-JKKnMGK3k2rntWTpn-m_PGay9E"
+        "Authorization": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIwOTg0Njc2MWZjNDlmZmYyNWQ4MzhmYTIyZGUyMTRhZSIsIm5iZiI6MTc5MDM2NTU3NC42MjksInN1YiI6IjZhYjZjZjg2OTc5NTk5YWRkNzY1OTc1NCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.6va1gl5rwhLPacvGZq06aMs4CtCn4sy4yb2dzjXNnj8"
     }
     response = requests.get(url, headers=headers)
 
@@ -68,6 +68,11 @@ def fetch_movies():
             movies_added += 1
     db.session.commit()
     return jsonify({"message": f"Added {movies_added} new movies to the database!"})
+#Pull all current movies as a JSON
+@app.route('/movies', methods=['GET'])
+def get_movies():
+    movies = Movie.query.all()
+    return jsonify([movie.to_dict() for movie in movies])
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=True, host="0.0.0.0", port=5000)
