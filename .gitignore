@@ -1,0 +1,4 @@
+.env
+movies.db
+instance/
+__pycache__/
